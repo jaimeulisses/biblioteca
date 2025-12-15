@@ -3,39 +3,101 @@
 {% block title %}Biblioteca Virtual{% endblock %}
 
 {% block content %}
-
-<div class="grid grid-cols-1 md:grid-cols-2 items-center gap-10">
-
-    <!-- TEXTO -->
-    <div>
-        <h1 class="text-4xl md:text-5xl font-extrabold text-blue-900 leading-tight">
-            Biblioteca Virtual <br>
-            para universidades e empresas!
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+    <div class="space-y-6">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-600">Nova leitura digital</p>
+        <h1 class="font-display text-4xl md:text-5xl text-slate-900 leading-tight">
+            Biblioteca virtual com curadoria humana e experiencia de streaming.
         </h1>
-
-        <p class="text-gray-700 mt-6 text-lg leading-relaxed">
-            A Biblioteca Virtual é uma iniciativa pioneira de acervo digital que reúne títulos
-            de diversas editoras, com acesso ilimitado e multiusuário.
+        <p class="text-lg text-slate-600 leading-relaxed">
+            Colecao viva com titulos premium, acesso multiusuario e trilhas prontas para universidades e empresas.
+            Pensada para discovery rapido, engajamento continuo e insights de uso em tempo real.
         </p>
-
-        <div class="flex gap-4 mt-8">
-            <a href="/livros" class="bg-blue-800 hover:bg-blue-900 text-white px-6 py-3 rounded-md font-semibold">
-                Conheça a Biblioteca Virtual
+        <div class="flex flex-wrap gap-3">
+            <a href="{{ url_for('listar_livros') }}" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-slate-900 text-white font-semibold shadow-glow hover:-translate-y-0.5 transition transform">
+                <span>Ver acervo agora</span>
             </a>
-
-            <a href="#" class="bg-cyan-500 hover:bg-cyan-600 text-white px-6 py-3 rounded-md font-semibold">
-                Experimente
+            <a href="{{ url_for('adicionar') }}" class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-slate-300 text-slate-900 font-semibold hover:border-slate-400 transition">
+                Adicionar titulo
             </a>
+        </div>
+        <div class="grid grid-cols-3 gap-4">
+            <div class="rounded-2xl bg-white/80 border border-slate-100 p-4 shadow-sm">
+                <p class="text-3xl font-display text-slate-900">24/7</p>
+                <p class="text-sm text-slate-500">Acesso multiusuario</p>
+            </div>
+            <div class="rounded-2xl bg-white/80 border border-slate-100 p-4 shadow-sm">
+                <p class="text-3xl font-display text-slate-900">+ curadoria</p>
+                <p class="text-sm text-slate-500">Rotas de leitura</p>
+            </div>
+            <div class="rounded-2xl bg-white/80 border border-slate-100 p-4 shadow-sm">
+                <p class="text-3xl font-display text-slate-900">Analytics</p>
+                <p class="text-sm text-slate-500">Engajamento em tempo real</p>
+            </div>
         </div>
     </div>
 
-    <!-- IMAGEM -->
-    <div class="flex justify-center">
-        <img src="https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg" 
-             alt="Estudante"
-             class="w-full max-w-md rounded-xl shadow-lg object-cover">
+    <div class="relative">
+        <div class="absolute inset-0 rounded-[32px] bg-gradient-to-br from-indigo-100 via-sky-100 to-emerald-100 blur-3xl opacity-70"></div>
+        <div class="relative bg-white/90 border border-slate-100 rounded-[28px] shadow-2xl p-6 backdrop-blur">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <p class="text-xs uppercase tracking-wide text-slate-500">Curadoria ativa</p>
+                    <p class="font-display text-xl text-slate-900">Colecao destaque</p>
+                </div>
+                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">Atualizado</span>
+            </div>
+            <div class="space-y-4">
+                <div class="p-4 rounded-2xl bg-slate-900 text-white flex items-start gap-4 shadow-lg">
+                    <div class="h-12 w-12 rounded-xl bg-white/10 grid place-items-center text-lg font-bold">01</div>
+                    <div class="space-y-1">
+                        <p class="font-display text-lg">Biblioteca Hiperlocal</p>
+                        <p class="text-sm text-slate-200">Colecao para novos colaboradores e alunos com leitura guidada.</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="p-4 rounded-2xl border border-slate-100 bg-white">
+                        <p class="text-sm text-slate-500">Engajamento semanal</p>
+                        <p class="font-display text-2xl text-slate-900">82%</p>
+                        <p class="text-xs text-emerald-600 font-semibold mt-1">+6% vs semana passada</p>
+                    </div>
+                    <div class="p-4 rounded-2xl border border-slate-100 bg-white">
+                        <p class="text-sm text-slate-500">Titulos ativos</p>
+                        <p class="font-display text-2xl text-slate-900">240</p>
+                        <p class="text-xs text-slate-500 mt-1">Expansao mensal com novas editoras</p>
+                    </div>
+                </div>
+                <div class="p-4 rounded-2xl border border-slate-100 bg-white">
+                    <div class="flex items-center justify-between mb-2">
+                        <p class="text-sm font-semibold text-slate-700">Escuta de usuarios</p>
+                        <span class="text-xs px-2 py-1 rounded-full bg-indigo-50 text-indigo-600">Realtime</span>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">Mobile-first</span>
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">IA sem ruido</span>
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">Conteudo verificado</span>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
+</section>
 
-</div>
-
+<section class="mt-14 grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="p-6 rounded-2xl border border-slate-100 bg-white/90 shadow-sm">
+        <div class="h-10 w-10 rounded-xl bg-indigo-100 text-indigo-700 grid place-items-center font-semibold mb-4">UX</div>
+        <h3 class="font-display text-lg text-slate-900 mb-2">Discovery sem atrito</h3>
+        <p class="text-slate-600 text-sm leading-relaxed">Landing inspirada em streaming, com busca instantanea e colecoes para cada jornada de aprendizado.</p>
+    </div>
+    <div class="p-6 rounded-2xl border border-slate-100 bg-white/90 shadow-sm">
+        <div class="h-10 w-10 rounded-xl bg-emerald-100 text-emerald-700 grid place-items-center font-semibold mb-4">DATA</div>
+        <h3 class="font-display text-lg text-slate-900 mb-2">Insights operacionais</h3>
+        <p class="text-slate-600 text-sm leading-relaxed">Dashboards leves mostram engajamento, titulos mais lidos e gaps de colecao para acertos rapidos.</p>
+    </div>
+    <div class="p-6 rounded-2xl border border-slate-100 bg-white/90 shadow-sm">
+        <div class="h-10 w-10 rounded-xl bg-amber-100 text-amber-700 grid place-items-center font-semibold mb-4">CX</div>
+        <h3 class="font-display text-lg text-slate-900 mb-2">Suporte humano</h3>
+        <p class="text-slate-600 text-sm leading-relaxed">Onboarding assistido, playlists de leitura e squads de conteudo para manter a biblioteca sempre atual.</p>
+    </div>
+</section>
 {% endblock %}

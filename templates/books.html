@@ -1,23 +1,54 @@
 {% extends "base.html" %}
 {% block title %}Livros{% endblock %}
 {% block content %}
-<h2 class="text-2xl font-bold mb-4">Livros cadastrados</h2>
-<table class="w-full bg-white shadow rounded">
-    <tr class="bg-gray-200 font-semibold">
-        <td class="p-3">ID</td>
-        <td class="p-3">Título</td>
-        <td class="p-3">Autor</td>
-        <td class="p-3">Ano</td>
-        <td class="p-3"></td>
-    </tr>
-    {% for livro in livros %}
-    <tr class="border-b">
-        <td class="p-3">{{ livro[0] }}</td>
-        <td class="p-3">{{ livro[1] }}</td>
-        <td class="p-3">{{ livro[2] }}</td>
-        <td class="p-3">{{ livro[3] }}</td>
-        <td class="p-3"><a href="/remover/{{ livro[0] }}" class="text-red-500 hover:underline">Remover</a></td>
-    </tr>
-    {% endfor %}
-</table>
+<section class="space-y-8">
+    <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+        <div>
+            <p class="text-xs uppercase tracking-[0.2em] text-indigo-600 font-semibold">Acervo vivo</p>
+            <h1 class="font-display text-3xl text-slate-900 leading-tight">Livros cadastrados</h1>
+            <p class="text-slate-600 mt-2">Monitoramos {{ livros|length }} titulos ativos com curadoria continua.</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+            <a href="{{ url_for('index') }}" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-200 text-slate-800 font-semibold hover:border-slate-300 transition">Voltar</a>
+            <a href="{{ url_for('adicionar') }}" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900 text-white font-semibold shadow-glow hover:-translate-y-0.5 transition transform">Adicionar livro</a>
+        </div>
+    </div>
+
+    <div class="bg-white/90 border border-slate-100 rounded-2xl shadow-xl overflow-hidden backdrop-blur">
+        {% if livros %}
+        <div class="overflow-x-auto">
+            <table class="min-w-full">
+                <thead class="bg-slate-900 text-white">
+                    <tr>
+                        <th class="py-3 px-4 text-left text-xs font-semibold uppercase tracking-wide">ID</th>
+                        <th class="py-3 px-4 text-left text-xs font-semibold uppercase tracking-wide">Titulo</th>
+                        <th class="py-3 px-4 text-left text-xs font-semibold uppercase tracking-wide">Autor</th>
+                        <th class="py-3 px-4 text-left text-xs font-semibold uppercase tracking-wide">Ano</th>
+                        <th class="py-3 px-4 text-right text-xs font-semibold uppercase tracking-wide">Acoes</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    {% for livro in livros %}
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="py-3 px-4 text-sm text-slate-600">{{ livro[0] }}</td>
+                        <td class="py-3 px-4 text-sm font-semibold text-slate-900">{{ livro[1] }}</td>
+                        <td class="py-3 px-4 text-sm text-slate-700">{{ livro[2] }}</td>
+                        <td class="py-3 px-4 text-sm text-slate-700">{{ livro[3] }}</td>
+                        <td class="py-3 px-4 text-right">
+                            <a href="{{ url_for('remover', id=livro[0]) }}" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-100 hover:bg-rose-100 transition">Remover</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="p-10 text-center space-y-3">
+            <p class="font-display text-xl text-slate-900">Nenhum livro cadastrado ainda.</p>
+            <p class="text-slate-600">Comece adicionando um titulo para ver o acervo crescer.</p>
+            <a href="{{ url_for('adicionar') }}" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900 text-white font-semibold shadow-glow hover:-translate-y-0.5 transition transform">Adicionar primeiro livro</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
 {% endblock %}

@@ -1,14 +1,44 @@
 {% extends "base.html" %}
 {% block title %}Adicionar Livro{% endblock %}
 {% block content %}
-<h2 class="text-2xl font-bold mb-4">Adicionar livro</h2>
-<form method="POST" class="bg-white p-6 shadow rounded">
-    <label class="block mb-2">Título</label>
-    <input name="titulo" class="w-full p-2 border rounded mb-4" required>
-    <label class="block mb-2">Autor</label>
-    <input name="autor" class="w-full p-2 border rounded mb-4" required>
-    <label class="block mb-2">Ano</label>
-    <input name="ano" type="number" class="w-full p-2 border rounded mb-4" required>
-    <button class="px-6 py-2 bg-green-600 text-white rounded hover:bg-green-700">Salvar</button>
-</form>
+<section class="max-w-4xl mx-auto space-y-8">
+    <div class="space-y-2">
+        <p class="text-xs uppercase tracking-[0.2em] text-indigo-600 font-semibold">Novo titulo</p>
+        <h1 class="font-display text-3xl text-slate-900 leading-tight">Adicionar livro</h1>
+        <p class="text-slate-600">Complete os campos abaixo e o titulo entra na prateleira em segundos.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-[1.6fr_1fr] gap-6">
+        <form method="POST" class="p-6 rounded-2xl border border-slate-100 bg-white/90 shadow-xl space-y-5 backdrop-blur">
+            <div class="space-y-2">
+                <label class="text-sm font-semibold text-slate-800">Titulo</label>
+                <input name="titulo" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 transition outline-none text-slate-900" required>
+            </div>
+            <div class="space-y-2">
+                <label class="text-sm font-semibold text-slate-800">Autor</label>
+                <input name="autor" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 transition outline-none text-slate-900" required>
+            </div>
+            <div class="space-y-2">
+                <label class="text-sm font-semibold text-slate-800">Ano</label>
+                <input name="ano" type="number" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 transition outline-none text-slate-900" required>
+            </div>
+            <div class="flex items-center gap-3">
+                <button class="px-5 py-3 rounded-full bg-slate-900 text-white font-semibold shadow-glow hover:-translate-y-0.5 transition transform">Salvar</button>
+                <a href="{{ url_for('listar_livros') }}" class="text-sm font-semibold text-slate-600 hover:text-slate-800">Voltar para acervo</a>
+            </div>
+        </form>
+
+        <div class="p-6 rounded-2xl border border-slate-100 bg-white/80 shadow-md space-y-4">
+            <h3 class="font-display text-lg text-slate-900">Boas praticas de catalogacao</h3>
+            <ul class="space-y-3 text-sm text-slate-600">
+                <li class="flex items-start gap-2"><span class="h-2 w-2 rounded-full bg-emerald-400 mt-2"></span>Prefira titulos claros e objetivos para facilitar a busca.</li>
+                <li class="flex items-start gap-2"><span class="h-2 w-2 rounded-full bg-emerald-400 mt-2"></span>Revise ortografia do nome do autor para manter consistencia.</li>
+                <li class="flex items-start gap-2"><span class="h-2 w-2 rounded-full bg-emerald-400 mt-2"></span>Use o ano de lancamento original para metricas precisas.</li>
+            </ul>
+            <div class="mt-4 p-4 rounded-xl bg-indigo-50 text-indigo-700 text-sm">
+                A cada novo livro adicionamos contexto de uso para entender preferencias de leitura.
+            </div>
+        </div>
+    </div>
+</section>
 {% endblock %}
