@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Biblioteca Virtual{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-[#f5f7fb]">
+
+<!-- NAVBAR -->
+<nav class="bg-white shadow-sm">
+    <div class="max-w-7xl mx-auto flex items-center justify-between py-4 px-6">
+
+        <!-- LOGO -->
+        <div class="flex items-center gap-3">
+            <div class="bg-blue-700 text-white w-10 h-10 flex items-center justify-center rounded-md font-bold text-xl">b</div>
+            <span class="font-semibold text-xl text-gray-800">biblioteca virtual</span>
+        </div>
+
+        <!-- MENU -->
+        <div class="hidden md:flex items-center gap-8 text-gray-700 font-medium">
+            <a href="/" class="hover:text-blue-600">Home</a>
+            <a href="#" class="hover:text-blue-600">Quem Somos</a>
+
+            <div class="group relative">
+                <button class="hover:text-blue-600">Produtos ▼</button>
+                <div class="hidden group-hover:block absolute bg-white shadow-lg rounded px-4 py-2">
+                    <a class="block py-1 hover:text-blue-600" href="#">Produto 1</a>
+                    <a class="block py-1 hover:text-blue-600" href="#">Produto 2</a>
+                </div>
+            </div>
+
+            <a href="#" class="hover:text-blue-600">Recursos</a>
+            <a href="/livros" class="hover:text-blue-600">Nosso Acervo</a>
+            <a href="#" class="hover:text-blue-600">Blog</a>
+            <a href="#" class="hover:text-blue-600">Contato</a>
+        </div>
+
+        <!-- BOTÕES -->
+        <div class="flex items-center gap-4">
+            <a href="#" class="bg-cyan-500 text-white px-4 py-2 rounded-md font-semibold hover:bg-cyan-600">Eu Quero</a>
+            <a href="#" class="flex items-center gap-2 bg-blue-800 text-white px-4 py-2 rounded-md hover:bg-blue-900">
+                <span>Entrar</span>
+            </a>
+        </div>
+    </div>
+</nav>
+
+<!-- CONTEÚDO -->
+<div class="max-w-7xl mx-auto mt-10 px-6">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

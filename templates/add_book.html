@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Adicionar Livro{% endblock %}
+{% block content %}
+<h2 class="text-2xl font-bold mb-4">Adicionar livro</h2>
+<form method="POST" class="bg-white p-6 shadow rounded">
+    <label class="block mb-2">Título</label>
+    <input name="titulo" class="w-full p-2 border rounded mb-4" required>
+    <label class="block mb-2">Autor</label>
+    <input name="autor" class="w-full p-2 border rounded mb-4" required>
+    <label class="block mb-2">Ano</label>
+    <input name="ano" type="number" class="w-full p-2 border rounded mb-4" required>
+    <button class="px-6 py-2 bg-green-600 text-white rounded hover:bg-green-700">Salvar</button>
+</form>
+{% endblock %}

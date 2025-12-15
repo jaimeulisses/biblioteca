@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Biblioteca Virtual{% endblock %}
+
+{% block content %}
+
+<div class="grid grid-cols-1 md:grid-cols-2 items-center gap-10">
+
+    <!-- TEXTO -->
+    <div>
+        <h1 class="text-4xl md:text-5xl font-extrabold text-blue-900 leading-tight">
+            Biblioteca Virtual <br>
+            para universidades e empresas!
+        </h1>
+
+        <p class="text-gray-700 mt-6 text-lg leading-relaxed">
+            A Biblioteca Virtual é uma iniciativa pioneira de acervo digital que reúne títulos
+            de diversas editoras, com acesso ilimitado e multiusuário.
+        </p>
+
+        <div class="flex gap-4 mt-8">
+            <a href="/livros" class="bg-blue-800 hover:bg-blue-900 text-white px-6 py-3 rounded-md font-semibold">
+                Conheça a Biblioteca Virtual
+            </a>
+
+            <a href="#" class="bg-cyan-500 hover:bg-cyan-600 text-white px-6 py-3 rounded-md font-semibold">
+                Experimente
+            </a>
+        </div>
+    </div>
+
+    <!-- IMAGEM -->
+    <div class="flex justify-center">
+        <img src="https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg" 
+             alt="Estudante"
+             class="w-full max-w-md rounded-xl shadow-lg object-cover">
+    </div>
+
+</div>
+
+{% endblock %}

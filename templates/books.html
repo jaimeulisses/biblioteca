@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Livros{% endblock %}
+{% block content %}
+<h2 class="text-2xl font-bold mb-4">Livros cadastrados</h2>
+<table class="w-full bg-white shadow rounded">
+    <tr class="bg-gray-200 font-semibold">
+        <td class="p-3">ID</td>
+        <td class="p-3">Título</td>
+        <td class="p-3">Autor</td>
+        <td class="p-3">Ano</td>
+        <td class="p-3"></td>
+    </tr>
+    {% for livro in livros %}
+    <tr class="border-b">
+        <td class="p-3">{{ livro[0] }}</td>
+        <td class="p-3">{{ livro[1] }}</td>
+        <td class="p-3">{{ livro[2] }}</td>
+        <td class="p-3">{{ livro[3] }}</td>
+        <td class="p-3"><a href="/remover/{{ livro[0] }}" class="text-red-500 hover:underline">Remover</a></td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
